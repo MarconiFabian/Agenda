@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-classic: "Lora", "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", "Lora", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom "meel" Luxury Mint & Deep Slate Palette mapped dynamically */
+  --color-meel-green: var(--meel-green);
+  --color-meel-green-dark: var(--meel-green-dark);
+  --color-meel-green-light: var(--meel-green-light);
+  --color-meel-bg-dark: var(--meel-bg-dark);
+  --color-meel-bg-card: var(--meel-bg-card);
+  --color-meel-bg-sidebar: var(--meel-bg-sidebar);
+  --color-meel-slate-muted: var(--meel-slate-muted);
+  --color-meel-white: var(--meel-white);
+
+  /* Dynamically map standard slate scales for unified light/dark support without changing codebase */
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-400: var(--slate-400);
+  --color-slate-500: var(--slate-500);
+  --color-slate-800: var(--slate-800);
+  --color-slate-850: var(--slate-850);
+  --color-slate-900: var(--slate-900);
+  --color-white: var(--white);
+
+  /* Status overrides for extreme visibility */
+  --color-amber-300: var(--amber-300);
+  --color-rose-300: var(--rose-300);
+  --color-emerald-400: var(--emerald-400);
+  --color-teal-400: var(--teal-400);
+}
+
+:root {
+  /* LIGHT MODE (default) */
+  --meel-green: #00A368; /* Solid emerald green with high contrast for light mode */
+  --meel-green-dark: #008252;
+  --meel-green-light: #2EE59F;
+  --meel-bg-dark: #F1F5F9; /* Very light slate-100 */
+  --meel-bg-card: #FFFFFF; /* Warm luxury white */
+  --meel-bg-sidebar: #E2E8F0; /* Balanced side background */
+  --meel-slate-muted: #475569; /* Balanced slate-600 */
+  --meel-white: #020617; /* Meel black text inside cards */
+
+  --slate-100: #0F172A; /* Text text-slate-100 becomes deep dark text */
+  --slate-200: #1E293B; /* Text text-slate-200 becomes dark text */
+  --slate-300: #334155; /* Text text-slate-300 becomes medium dark text */
+  --slate-400: #475569; /* Secondary elements text */
+  --slate-500: #64748B;
+  --slate-800: #E2E8F0; /* Borders are light-gray */
+  --slate-850: #CBD5E1; /* Borders inside tables/sub-cards */
+  --slate-900: #F8FAFC; /* Subtle background fills */
+  --white: #020617;     /* Standard titles text */
+
+  --amber-300: #B45309; /* Deep gold for high-contrast warnings */
+  --rose-300: #BE123C;  /* Deep crimson for high-contrast errors */
+  --emerald-400: #047857; /* Solid forest emerald for approvals */
+  --teal-400: #0F766E;  /* Solid deep teal for metadata */
+}
+
+:root.dark {
+  /* DARK MODE */
+  --meel-green: #00D285;
+  --meel-green-dark: #00B270;
+  --meel-green-light: #44E2A7;
+  --meel-bg-dark: #061317;
+  --meel-bg-card: #0A1E24;
+  --meel-bg-sidebar: #050E11;
+  --meel-slate-muted: #8FADAF;
+  --meel-white: #FFFFFF;
+
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-800: #1E293B;
+  --slate-850: #1A242B;
+  --slate-900: #0F172A;
+  --white: #FFFFFF;
+
+  --amber-300: #FCD34D;
+  --rose-300: #FCA5A5;
+  --emerald-400: #34D399;
+  --teal-400: #2DD4BF;
+}
+
+@layer utilities {
+  .meel-gradient-bg {
+    background: linear-gradient(135deg, #00D285 0%, #009E63 100%);
+  }
+  .meel-dark-gradient {
+    background: linear-gradient(180deg, #0A1E24 0%, #061317 100%);
+  }
+  .meel-glow-green {
+    box-shadow: 0 8px 30px rgba(0, 210, 133, 0.35);
+  }
+  .meel-glow-green-hover:hover {
+    box-shadow: 0 12px 40px rgba(0, 210, 133, 0.5);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating & Drifting Ambient Animations */
+@keyframes float-slow-1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+}
+
+@keyframes float-slow-2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(16px) rotate(-8deg); }
+}
+
+@keyframes float-slow-3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+@keyframes drift-orb-1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(50px, -70px) scale(1.2); }
+  66% { transform: translate(-40px, 40px) scale(0.85); }
+}
+
+@keyframes drift-orb-2 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-60px, 60px) scale(1.25); }
+}
+
+@keyframes drift-orb-3 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(70px, 40px) scale(0.8); }
+}
+
+.animate-float-1 {
+  animation: float-slow-1 8s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: float-slow-2 10s ease-in-out infinite;
+}
+
+.animate-float-3 {
+  animation: float-slow-3 12s ease-in-out infinite;
+}
+
+.animate-drift-1 {
+  animation: drift-orb-1 22s ease-in-out infinite;
+}
+
+.animate-drift-2 {
+  animation: drift-orb-2 28s ease-in-out infinite;
+}
+
+.animate-drift-3 {
+  animation: drift-orb-3 18s ease-in-out infinite;
+}

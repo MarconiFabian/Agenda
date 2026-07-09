@@ -1,0 +1,6 @@
+{
+  "name": "Agenda Corporativa",
+  "description": "Sistema de agendamento corporativo com controle de hierarquia, calendário completo e controle de visibilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

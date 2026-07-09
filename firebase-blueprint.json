@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "Usuario": {
+      "title": "Usuario",
+      "description": "User profile and permissions data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nome": { "type": "string" },
+        "email": { "type": "string" },
+        "cargo": { "type": "string" },
+        "status": { "type": "string", "enum": ["pendente", "ativo", "inativo"] },
+        "papel": { "type": "string", "enum": ["administrador", "gestor", "padrao", "convidado"] },
+        "administrador_responsavel_id": { "type": "string" },
+        "agendas_permitidas": { "type": "array" },
+        "pode_notificar_grupos": { "type": "array" },
+        "pode_agendar_terceiros": { "type": "boolean" },
+        "foto_url": { "type": "string" },
+        "telefone": { "type": "string" }
+      },
+      "required": ["id", "nome", "email", "status", "papel"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "Usuario",
+      "description": "User profiles registered in the system"
+    }
+  }
+}

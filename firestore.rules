@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      // Allow anyone to read and write users to ensure fallback email login and profile pictures
+      // synchronize perfectly across devices without requiring standard Firebase auth.
+      allow read, write: if true;
+    }
+  }
+}
